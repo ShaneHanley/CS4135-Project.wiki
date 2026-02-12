@@ -1,133 +1,53 @@
-Scenario 1: Doctor Sends Prescription
+# System Usage Scenarios
 
-Dr. Smith logs into the system.
+---
 
-He selects a pharmacy from the available pharmacy list.
+## Scenario 1: Doctor Sends Prescription
 
-He enters patient details:
+1. Dr. Smith logs into the system.
+2. He selects a pharmacy from the available pharmacy list.
+3. He enters patient details:
 
-Name: John Doe
+   * **Name:** John Doe
+   * **Email:** [[johndoe@email.com](mailto:johndoe@email.com)](mailto:johndoe@email.com)
+   * **Phone:** 123-456-7890
+4. He submits the prescription.
+5. The system stores the prescription in the database.
+6. The selected pharmacy receives the prescription instantly in their dashboard.
+7. The prescription status is marked as **"New"**.
 
-Email: johndoe@email.com
+---
 
-Phone: 123-456-7890
+## Scenario 2: Pharmacy Processes Prescription
 
-He enters medication details:
+1. The pharmacy logs into their dashboard.
 
-Amoxicillin 500mg
+2. They view the new incoming prescription from Dr. Smith.
 
-3 times daily for 7 days
+3. They review medication availability.
 
-He submits the prescription.
+4. The pharmacy updates the status to **"Processing"**.
 
-The system stores the prescription in the database.
+5. The system sends an automatic email to the patient:
 
-The selected pharmacy receives the prescription instantly in their dashboard.
+   > "Your prescription is being processed."
 
-The prescription status is marked as "New".
+6. Once the prescription is prepared:
 
-Scenario 2: Pharmacy Processes Prescription
+   * Status updated to **"Ready for Pickup"**
+   * The system sends another email:
 
-The pharmacy logs into their dashboard.
+     > "Your prescription is ready for pickup at XYZ Pharmacy."
 
-They view the new incoming prescription from Dr. Smith.
+---
 
-They review medication availability.
+## Scenario 3: Prescription Rejection
 
-The pharmacy updates the status to:
+1. The pharmacy finds the medication unavailable.
+2. The pharmacy updates the status to **"Rejected"**.
+3. The system automatically emails the patient explaining:
 
-"Processing"
+   * Prescription rejected
+   * Reason (optional note)
 
-The system sends an automatic email to the patient:
-
-"Your prescription is being processed."
-
-Once ready:
-
-Status updated to "Ready for Pickup"
-
-The system sends another email:
-
-"Your prescription is ready for pickup at XYZ Pharmacy."
-
-Scenario 3: Prescription Rejection
-
-Pharmacy finds medication unavailable.
-
-Pharmacy updates status to "Rejected".
-
-System automatically emails the patient explaining:
-
-Prescription rejected
-
-Reason (optional note)
-
-3. Technical Architecture Overview
-Frontend
-
-React.js
-
-Axios for API communication
-
-React Router for navigation
-
-Form validation (Formik or basic validation)
-
-JWT token stored securely (e.g., HttpOnly cookies or local storage)
-
-Backend
-
-Spring Boot
-
-Spring Security with JWT
-
-RESTful APIs
-
-JPA/Hibernate
-
-MySQL or PostgreSQL database
-
-Java Mail Sender for email notifications
-
-4. Database Entities (Basic)
-User
-
-id
-
-username
-
-password
-
-role (DOCTOR / PHARMACY / ADMIN)
-
-Pharmacy
-
-id
-
-name
-
-email
-
-address
-
-Prescription
-
-id
-
-doctor_id
-
-pharmacy_id
-
-patient_name
-
-patient_email
-
-patient_phone
-
-medication_details
-
-status
-
-created_at
-
-updated_at
+---
