@@ -1,6 +1,6 @@
 # Pharmacy Management Prescription Tracking System
 
-A full-stack pharmacy platform that manages the complete prescription lifecycle, inventory, insurance claims, billing, and patient engagement using a **React frontend** and **Spring Boot microservices backend**.
+A full-stack pharmacy platform that manages the complete prescription lifecycle, inventory, billing, and patient engagement using a **React frontend** and **Spring Boot microservices backend**.
 
 ---
 
