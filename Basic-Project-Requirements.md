@@ -1,161 +1,167 @@
-1.1 Functional Requirements
-1. User Authentication & Authorization
+# Electronic Prescription Management System
 
-Doctors and pharmacies must be able to securely log in and log out.
+## Functional & Non-Functional Requirements
 
-The system must support role-based access control:
+---
 
-Doctor role
+# 1. Functional Requirements
 
-Pharmacy role
+## 1.1 User Authentication & Authorization
 
-Only authorized users can access their respective dashboards.
+* Doctors and pharmacies must be able to securely **log in** and **log out**.
+* The system must support **Role-Based Access Control (RBAC)**:
 
-2. Doctor Module
-2.1 Dashboard
+  * Doctor role
+  * Pharmacy role
+* Only authorized users can access their respective dashboards.
+
+---
+
+# 2. Doctor Module
+
+## 2.1 Dashboard
 
 Doctors can view:
 
-Previously sent prescriptions
+* Previously sent prescriptions
+* Prescription status:
 
-Prescription status (Pending, Approved, Rejected, Ready for Pickup, etc.)
+  * Pending
+  * Approved
+  * Rejected
+  * Ready for Pickup
+  * Other relevant status updates
 
-2.2 Create Prescription
+## 2.2 Sending Prescription
 
-Doctor must be able to:
+Doctors must be able to:
 
-Select a pharmacy from a list of registered pharmacies
+* Select a pharmacy from a list of registered pharmacies
+* Enter patient details:
 
-Enter patient details:
+  * Patient name
+  * Contact number
+  * Email address
+* Attach a digital prescription file
 
-Patient name
+## 2.3 Prescription Tracking
 
-Contact number
+* Doctors can track prescription status updates:
 
-Email address
+  * In real-time, or
+  * Via manual refresh
 
-Enter prescription details:
+---
 
-Medication name(s)
+# 3. Pharmacy Module
 
-Dosage
-
-Instructions
-
-Notes (optional)
-
-Doctor submits the prescription electronically to the selected pharmacy.
-
-2.3 Prescription Tracking
-
-Doctors can track prescription status updates in real-time or via refresh.
-
-3. Pharmacy Module
-3.1 Dashboard
+## 3.1 Dashboard
 
 Pharmacies can:
 
-View incoming prescriptions
+* View incoming prescriptions
+* Filter prescriptions by status:
 
-Filter prescriptions by status (New, Processing, Completed, Rejected)
+  * New
+  * Processing
+  * Completed
+  * Rejected
 
-3.2 Prescription Processing
+## 3.2 Prescription Processing
 
-Pharmacy can:
+Pharmacies can:
 
-View full prescription details
+* View full prescription details
+* Update prescription status:
 
-Update prescription status:
+  * Received
+  * Processing
+  * Ready for Pickup
+  * Completed
+  * Rejected
 
-Received
-
-Processing
-
-Ready for Pickup
-
-Completed
-
-Rejected
-
-3.3 Email Notifications
+## 3.3 Email Notifications
 
 When prescription status changes:
 
-The system automatically sends email notifications to the patient.
+* The system automatically sends email notifications to the patient.
 
-Emails should include:
+Emails must include:
 
-Prescription reference ID
+* Prescription reference ID
+* Updated status
+* Pharmacy contact information
 
-Updated status
+---
 
-Pharmacy contact information
+# 4. Notification System
 
-4. Notification System
+Email notifications are triggered when:
 
-Email notifications triggered on:
+* Prescription is received by pharmacy
+* Prescription is ready for pickup
+* Prescription is rejected or completed
 
-Prescription received by pharmacy
+System must support SMTP integration:
 
-Prescription ready for pickup
+* Gmail SMTP
+* SendGrid
+* Other email providers
 
-Prescription rejected or completed
+---
 
-System should use SMTP integration (e.g., Gmail SMTP, SendGrid, etc.)
+# 5. System Administration (Optional / Future Enhancement)
 
-5. System Administration (Optional / Future Enhancement)
+Admin capabilities:
 
-Admin can:
+* Manage doctors and pharmacies
+* Activate or deactivate accounts
+* View system logs
 
-Manage doctors and pharmacies
+---
 
-Activate/deactivate accounts
+# 6. Non-Functional Requirements
 
-View system logs
+## 6.1 Security
 
-1.2 Non-Functional Requirements
-1. Security
+* Passwords must be encrypted (e.g., BCrypt)
+* JWT-based authentication for API access
+* HTTPS communication required
+* Input validation to prevent:
 
-Passwords must be encrypted (e.g., BCrypt).
+  * SQL injection
+  * Cross-site scripting (XSS)
 
-JWT-based authentication for API access.
+## 6.2 Performance
 
-HTTPS communication.
+* Support multiple concurrent users
+* API response time under **2 seconds** under normal load
 
-Input validation to prevent SQL injection and XSS.
+## 6.3 Reliability
 
-2. Performance
+* Data stored securely in a relational database:
 
-System should support multiple concurrent users.
+  * MySQL or PostgreSQL
+* Backup and recovery mechanisms must be considered
 
-API response time should be under 2 seconds under normal load.
+## 6.4 Usability
 
-3. Reliability
+* Responsive UI built with React
+* Clear and simple dashboards for:
 
-Data must be stored securely in a relational database (e.g., MySQL/PostgreSQL).
+  * Doctors
+  * Pharmacies
 
-Backup and recovery mechanisms should be considered.
+## 6.5 Scalability
 
-4. Usability
+Backend must follow layered architecture:
 
-Responsive UI using React.
+* Controller layer
+* Service layer
+* Repository layer
 
-Clear and simple dashboard for both doctors and pharmacies.
+System must be designed for future integration with:
 
-5. Scalability
-
-Backend should follow layered architecture:
-
-Controller
-
-Service
-
-Repository
-
-Designed for future integration with:
-
-Payment systems
-
-Inventory management
-
-SMS notifications
+* Payment systems
+* Inventory management
+* SMS notifications
