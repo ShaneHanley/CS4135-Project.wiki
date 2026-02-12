@@ -1,167 +1,205 @@
-# Electronic Prescription Management System
+# Pharmacy Management Prescription Tracking System
 
-## Functional & Non-Functional Requirements
-
----
-
-# 1. Functional Requirements
-
-## 1.1 User Authentication & Authorization
-
-* Doctors and pharmacies must be able to securely **log in** and **log out**.
-* The system must support **Role-Based Access Control (RBAC)**:
-
-  * Doctor role
-  * Pharmacy role
-* Only authorized users can access their respective dashboards.
+A full-stack pharmacy platform that manages the complete prescription lifecycle, inventory, insurance claims, billing, and patient engagement using a **React frontend** and **Spring Boot microservices backend**.
 
 ---
 
-# 2. Doctor Module
+## Overview
 
-## 2.1 Dashboard
-
-Doctors can view:
-
-* Previously sent prescriptions
-* Prescription status:
-
-  * Pending
-  * Approved
-  * Rejected
-  * Ready for Pickup
-  * Other relevant status updates
-
-## 2.2 Sending Prescription
-
-Doctors must be able to:
-
-* Select a pharmacy from a list of registered pharmacies
-* Enter patient details:
-
-  * Patient name
-  * Contact number
-  * Email address
-* Attach a digital prescription file
-
-## 2.3 Prescription Tracking
-
-* Doctors can track prescription status updates:
-
-  * In real-time, or
-  * Via manual refresh
+* End-to-end digital pharmacy system
+* Covers prescription intake, clinical checks, filling, pickup/delivery, billing, and reporting
+* **Frontend:** React + Redux Toolkit, protected routing, robust form and error handling, production deployment
+* **Backend:** Spring Boot microservices behind an API Gateway, secured with JWT and role-based access control
 
 ---
 
-# 3. Pharmacy Module
+## Core Features
 
-## 3.1 Dashboard
+### Prescription Lifecycle
 
-Pharmacies can:
+* Intake (e-Rx, scanned, phone)
+* Validation and verification
+* Filling workflow
+* Pickup or delivery tracking
 
-* View incoming prescriptions
-* Filter prescriptions by status:
+### Inventory Management
 
-  * New
-  * Processing
-  * Completed
-  * Rejected
+* Lot-level tracking
+* FIFO depletion
+* Expiry monitoring
+* Auto-reorder functionality
+* Refrigeration flags
 
-## 3.2 Prescription Processing
+### Billing
 
-Pharmacies can:
+* Patient invoices
+* Multi-tender payments
+* Coupons and discounts
+* Refund processing
+* Outstanding balance tracking
 
-* View full prescription details
-* Update prescription status:
+### Notifications
 
-  * Received
-  * Processing
-  * Ready for Pickup
-  * Completed
-  * Rejected
+* SMS, email, and push notifications for:
 
-## 3.3 Email Notifications
+  * Refill reminders
+  * Pickup readiness
+  * Delivery updates
+  * Medication adherence reminders
 
-When prescription status changes:
+### Analytics & Reporting
 
-* The system automatically sends email notifications to the patient.
-
-Emails must include:
-
-* Prescription reference ID
-* Updated status
-* Pharmacy contact information
-
----
-
-# 4. Notification System
-
-Email notifications are triggered when:
-
-* Prescription is received by pharmacy
-* Prescription is ready for pickup
-* Prescription is rejected or completed
-
-System must support SMTP integration:
-
-* Gmail SMTP
-* SendGrid
-* Other email providers
+* Sales tracking
+* Prescription volume metrics
+* Inventory turnover analysis
+* Adherence tracking
+* Controlled substance reporting
 
 ---
 
-# 5. System Administration (Optional / Future Enhancement)
+## User Roles
 
-Admin capabilities:
+### Pharmacist
 
-* Manage doctors and pharmacies
-* Activate or deactivate accounts
-* View system logs
+* Verify and enter prescriptions
+* Manage controlled substances
+* Prepare and process fills
+* Manage stock and inventory
+* Process refill requests
+
+### Prescriber
+
+* Send e-prescriptions
+* Approve or deny refill requests
+* Track prescription status
+
+### Patient
+
+* Request refills
+* View prescription history
+* Choose pickup or delivery
+
+### System Administrator
+
+* Manage users and permissions
+* Configure system settings
+* View audit logs
+---
+
+## System Architecture
+
+### Frontend (React)
+
+* Functional components with React hooks (useEffect, useRef, etc.)
+* Redux Toolkit for global state management
+* Client-side routing with dynamic and role-protected routes (patient, pharmacist, manager)
+* API integration with pending / fulfilled / rejected states
+* Axios interceptors for 401 responses and token expiry handling
+* Shared layout (navbar, footer, sidebars)
+* Strict form validation
+* Reusable components and utility modules
+* Environment-driven configuration via `.env`
+* Secure token handling
+* Linted and production-deployed build
 
 ---
 
-# 6. Non-Functional Requirements
+### Backend (Spring Boot Microservices)
 
-## 6.1 Security
+#### Microservices
 
-* Passwords must be encrypted (e.g., BCrypt)
-* JWT-based authentication for API access
-* HTTPS communication required
-* Input validation to prevent:
+* User Service
+* Prescription Service
+* Patient Service
+* Inventory Service
+* Billing Service
+* Order Fulfillment Service
+* Notification Service
+* Analytics Service
+* API Gateway
 
-  * SQL injection
-  * Cross-site scripting (XSS)
+#### Architecture Design
 
-## 6.2 Performance
+* Layered architecture:
 
-* Support multiple concurrent users
-* API response time under **2 seconds** under normal load
+  * Controller layer
+  * Service layer
+  * Repository layer
+* DTOs across service boundaries
+* Bean Validation for request validation
 
-## 6.3 Reliability
+#### Security & Gateway
 
-* Data stored securely in a relational database:
+* Spring Cloud Gateway as single entry point
+* JWT-based stateless authentication
+* Role-based access control (RBAC) via annotations
+* CORS configuration
 
-  * MySQL or PostgreSQL
-* Backup and recovery mechanisms must be considered
+#### Communication
 
-## 6.4 Usability
+* REST for synchronous communication
+* RabbitMQ event messaging for asynchronous processes:
 
-* Responsive UI built with React
-* Clear and simple dashboards for:
+  * Prescriptions
+  * Inventory updates
+  * Claims processing
+  * Payments
+  * Notifications
 
-  * Doctors
-  * Pharmacies
+#### Persistence
 
-## 6.5 Scalability
+* Spring Data JPA
+* Relational database (PostgreSQL / H2)
+* Complex entity relationships
+* Audit trail support
 
-Backend must follow layered architecture:
+#### Reliability & Observability
 
-* Controller layer
-* Service layer
-* Repository layer
+* Global exception handling
+* Standardised error responses
+* OpenAPI / Swagger live API documentation
 
-System must be designed for future integration with:
+---
 
-* Payment systems
+## Frontend Routes & State Management
+
+### Patient Routes
+
+* Dashboard
+* Prescriptions
+* Refill requests
+* Medication history
+* Profile
+* Payments
+* Delivery scheduling
+
+### Pharmacist Routes
+
+* Dashboard
+* Pending verifications
+* Fill queue
+* Drug information
+* Fill workflow
 * Inventory management
-* SMS notifications
+* Shipment receiving
+* Refill processing
+
+### Manager Routes
+
+* High-level metrics dashboard
+* Reports and analytics
+* Financial overview
+
+### Global State (Redux Slices)
+
+* Authentication
+* Prescriptions
+* Drugs
+* Patients
+* Inventory
+* Billing
+* Orders
+* Notifications
+* Analytics
+
+---
