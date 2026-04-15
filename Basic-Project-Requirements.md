@@ -22,6 +22,27 @@ A full-stack pharmacy platform that manages the complete prescription lifecycle,
 * Filling workflow
 * Pickup or delivery tracking
 
+### Notifications
+
+* SMS, email, and push notifications for:
+
+  * Refill reminders
+  * Pickup readiness
+  * Delivery updates
+  * Medication adherence reminders
+
+---
+
+## Non-Core Features
+
+### Analytics & Reporting
+
+* Sales tracking
+* Prescription volume metrics
+* Inventory turnover analysis
+* Adherence tracking
+* Controlled substance reporting
+
 ### Inventory Management
 
 * Lot-level tracking
@@ -37,23 +58,6 @@ A full-stack pharmacy platform that manages the complete prescription lifecycle,
 * Coupons and discounts
 * Refund processing
 * Outstanding balance tracking
-
-### Notifications
-
-* SMS, email, and push notifications for:
-
-  * Refill reminders
-  * Pickup readiness
-  * Delivery updates
-  * Medication adherence reminders
-
-### Analytics & Reporting
-
-* Sales tracking
-* Prescription volume metrics
-* Inventory turnover analysis
-* Adherence tracking
-* Controlled substance reporting
 
 ---
 
