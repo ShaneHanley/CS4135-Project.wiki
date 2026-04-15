@@ -1,5 +1,3 @@
-# Frontend
-
 ## Overview
 The frontend is a React single-page application that provides role-based interfaces for doctors, patients, pharmacy staff, managers, and admins. It communicates with the backend through the API gateway and uses JWT-based authentication.
 
