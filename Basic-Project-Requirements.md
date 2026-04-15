@@ -21,15 +21,7 @@ A full-stack pharmacy platform that manages the complete prescription lifecycle,
 * Validation and verification
 * Filling workflow
 * Pickup or delivery tracking
-
-### Notifications
-
-* SMS, email, and push notifications for:
-
-  * Refill reminders
-  * Pickup readiness
-  * Delivery updates
-  * Medication adherence reminders
+* Patient notifications
 
 ---
 
